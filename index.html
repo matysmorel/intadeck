@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INSTADECK — LAUNCH PARTY · MAY 6 · PRAGUE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black:    #131212;
+      --white:    #FDFCFB;
+      --orange:   #FF5B15;
+      --yellow:   #F5F378;
+      --lavender: #DCC1FF;
+      --green:    #4EF4A5;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--black);
+      color: var(--black);
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ─── prefers-reduced-motion ─── */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .spin { animation: none !important; }
+      .hl-inner {
+        transform: translateY(0) !important;
+        animation: none !important;
+      }
+      .event-row { opacity: 1 !important; animation: none !important; }
+      .marquee-track { animation-play-state: paused; }
+      .scroll-hint { animation: none !important; }
+    }
+
+    /* ─── CURSOR ─── */
+    #cursor {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      background: var(--orange);
+      border: 2px solid var(--black);
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      left: -80px;
+      top: -80px;
+      transition: width .12s cubic-bezier(.16,1,.3,1),
+                  height .12s cubic-bezier(.16,1,.3,1);
+    }
+    #cursor.big {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* ─── ROTATING ASTERISK ─── */
+    .spin {
+      display: inline-block;
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--white);
+      padding: 8px;
+    }
+
+    .hero-inner {
+      position: relative;
+      border: 5px solid var(--black);
+      min-height: calc(100vh - 16px);
+      padding: clamp(20px, 4vw, 52px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* grain overlay */
+    #grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.1;
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: clamp(28px, 7vh, 72px);
+    }
+
+    .logo {
+      height: clamp(28px, 4.5vw, 44px);
+      width: auto;
+      display: block;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .li-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--black);
+      text-decoration: none;
+      border: 3px solid var(--black);
+      padding: 8px 14px;
+      background: var(--white);
+      box-shadow: 4px 4px 0 var(--black);
+      transition: transform .1s, box-shadow .1s;
+      white-space: nowrap;
+    }
+    .li-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+    .ast {
+      font-size: clamp(22px, 3vw, 34px);
+      color: var(--yellow);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* headline */
+    .hero-hl-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(24px, 5vh, 52px);
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(34px, 8.5vw, 118px);
+      text-transform: uppercase;
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .hl { display: block; overflow: hidden; }
+
+    .hl-inner {
+      display: block;
+      transform: translateY(105%);
+      animation: revealUp .7s cubic-bezier(.16,1,.3,1) forwards;
+    }
+
+    .hl:nth-child(1) .hl-inner { animation-delay: .05s; }
+    .hl:nth-child(2) .hl-inner { animation-delay: .18s; }
+    .hl:nth-child(3) .hl-inner { animation-delay: .31s; color: var(--orange); }
+    .hl:nth-child(4) .hl-inner { animation-delay: .44s; }
+    .hl:nth-child(5) .hl-inner { animation-delay: .57s; }
+
+    @keyframes revealUp {
+      to { transform: translateY(0); }
+    }
+
+    /* event block */
+    .event-row {
+      display: flex;
+      align-items: stretch;
+      width: fit-content;
+      max-width: 100%;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .6s cubic-bezier(.16,1,.3,1) .82s forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .event-pill {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(10px, 1.5vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: clamp(10px, 2vw, 18px) clamp(14px, 2.5vw, 24px);
+      border: 4px solid var(--black);
+      box-shadow: 7px 7px 0 var(--yellow);
+      white-space: nowrap;
+    }
+
+    .event-free {
+      background: var(--green);
+      color: var(--black);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(10px, 1.3vw, 13px);
+      letter-spacing: 0.06em;
+      padding: clamp(10px, 2vw, 18px) clamp(14px, 2.5vw, 22px);
+      border: 4px solid var(--black);
+      border-left: none;
+      display: flex;
+      align-items: center;
+    }
+    @media (max-width: 480px) {
+      .event-free { border-left: 4px solid var(--black); border-top: none; }
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: clamp(12px, 2.5vw, 24px);
+      right: clamp(12px, 2.5vw, 24px);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--black);
+      opacity: .4;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      animation: pulse 2.4s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .4; transform: translateY(0); }
+      50%      { opacity: .7; transform: translateY(5px); }
+    }
+
+    /* ════════════════════════════════
+       EMAIL CAPTURE
+    ════════════════════════════════ */
+    .email-sec {
+      background: var(--black);
+      border-top: 5px solid var(--black);
+      padding: clamp(48px, 9vw, 104px) clamp(20px, 5vw, 80px);
+    }
+
+    .email-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 7vw, 100px);
+      align-items: center;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 720px) {
+      .email-grid { grid-template-columns: 1fr; }
+    }
+
+    .email-hl {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 5.5vw, 64px);
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .email-desc {
+      margin-top: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(11px, 1.4vw, 13px);
+      color: var(--lavender);
+      opacity: .65;
+      line-height: 1.6;
+    }
+
+    .email-form-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .email-inp {
+      border: 4px solid var(--white);
+      padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2vw, 18px);
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(12px, 1.5vw, 14px);
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      box-shadow: 7px 7px 0 var(--orange);
+      width: 100%;
+      transition: box-shadow .15s;
+    }
+    .email-inp:focus { box-shadow: 10px 10px 0 var(--orange); }
+    .email-inp::placeholder { color: #999; letter-spacing: .05em; }
+    .email-inp.err { border-color: var(--orange); }
+
+    .email-btn {
+      background: var(--orange);
+      border: 4px solid var(--white);
+      border-top: none;
+      padding: clamp(14px, 2.5vw, 20px) clamp(14px, 2vw, 18px);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: clamp(11px, 1.5vw, 14px);
+      letter-spacing: .04em;
+      color: var(--white);
+      cursor: none;
+      text-transform: uppercase;
+      transition: transform .1s, box-shadow .1s, background .25s, color .25s;
+      box-shadow: 7px 7px 0 var(--white);
+      width: 100%;
+    }
+    .email-btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 4px 4px 0 var(--white);
+    }
+    .email-btn.done {
+      background: var(--green);
+      color: var(--black);
+    }
+
+    /* ════════════════════════════════
+       MARQUEE
+    ════════════════════════════════ */
+    .marquee-sec {
+      background: var(--orange);
+      border-top: 5px solid var(--black);
+      border-bottom: 5px solid var(--black);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(12px, 1.6vw, 15px);
+      color: var(--black);
+      letter-spacing: .04em;
+      padding-right: 60px;
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ════════════════════════════════
+       LUMA CTA
+    ════════════════════════════════ */
+    .luma-sec {
+      background: var(--white);
+      border-top: 5px solid var(--black);
+      padding: clamp(64px, 12vw, 148px) clamp(20px, 5vw, 80px);
+      text-align: center;
+    }
+
+    .luma-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .14em;
+      color: var(--black);
+      opacity: .38;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .luma-h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 9vw, 108px);
+      text-transform: uppercase;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .luma-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(12px, 1.6vw, 15px);
+      color: var(--black);
+      opacity: .5;
+      margin-bottom: 56px;
+      line-height: 1.6;
+    }
+
+    .luma-cta {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(13px, 2vw, 20px);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: clamp(18px, 3vw, 26px) clamp(28px, 5vw, 60px);
+      border: 5px solid var(--black);
+      box-shadow: 8px 8px 0 var(--yellow);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .luma-cta:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      background: var(--black);
+      border-top: 4px solid var(--yellow);
+      padding: clamp(18px, 2.5vw, 28px) clamp(20px, 5vw, 64px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .foot-l, .foot-r {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--white);
+      opacity: .42;
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor" aria-hidden="true"></div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div id="grain" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <!-- nav -->
+      <nav>
+        <img src="logo.png" alt="Instadeck" class="logo">
+        <div class="nav-right">
+          <a href="https://www.linkedin.com/company/instadeck" class="li-btn"
+             target="_blank" rel="noopener noreferrer">
+            FOLLOW US
+          </a>
+          <span class="ast spin" aria-hidden="true">✳</span>
+        </div>
+      </nav>
+
+      <!-- headline + event -->
+      <div class="hero-hl-wrap">
+        <h1>
+          <span class="hl"><span class="hl-inner">PRESENTATIONS /</span></span>
+          <span class="hl"><span class="hl-inner">TAKE TOO LONG.</span></span>
+          <span class="hl"><span class="hl-inner">WE'RE DOING</span></span>
+          <span class="hl"><span class="hl-inner">SOMETHING</span></span>
+          <span class="hl"><span class="hl-inner">ABOUT IT.</span></span>
+        </h1>
+
+        <div class="event-row">
+          <div class="event-pill">
+            ★ LAUNCH PARTY · MAY 6 · 18:00 · VNITROBLOCK · PRAGUE
+          </div>
+          <div class="event-free">FREE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">↓ KEEP READING</div>
+  </div>
+</section>
+
+<!-- ═══════════ EMAIL CAPTURE ═══════════ -->
+<section class="email-sec">
+  <div class="email-grid">
+    <div>
+      <h2 class="email-hl">BE THE FIRST<br>TO KNOW.</h2>
+      <p class="email-desc">Drop your email.<br>We'll reach out before May 6.</p>
+    </div>
+    <div>
+      <form class="email-form-wrap" id="emailForm" novalidate>
+        <input
+          class="email-inp"
+          type="email"
+          id="emailInput"
+          placeholder="YOUR@EMAIL.COM"
+          autocomplete="email"
+          required
+        />
+        <button class="email-btn" type="submit" id="emailBtn">NOTIFY ME →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee-sec" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- two identical sets → translateX(-50%) creates seamless loop -->
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+    <span class="marquee-item">INSTADECK LAUNCH PARTY ★ MAY 6 · VNITROBLOCK · PRAGUE · FREE · 100 SPOTS ★</span>
+  </div>
+</div>
+
+<!-- ═══════════ LUMA CTA ═══════════ -->
+<section class="luma-sec">
+  <p class="luma-tag">★ MAY 6 · PRAGUE ★</p>
+  <h2 class="luma-h2">RESERVE YOUR<br>SPOT.</h2>
+  <p class="luma-copy">100 people. One night. First ever.</p>
+  <a href="#luma" class="luma-cta">REGISTER ON LUMA →</a>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <span class="foot-l">INSTADECK © 2026</span>
+  <span class="foot-r">instadeck.app</span>
+</footer>
+
+<script>
+  /* ── grain texture (canvas-generated, avoids external deps) ── */
+  (function () {
+    var c = document.createElement('canvas');
+    var SIZE = 256;
+    c.width = SIZE; c.height = SIZE;
+    var ctx = c.getContext('2d');
+    var img = ctx.createImageData(SIZE, SIZE);
+    for (var i = 0; i < img.data.length; i += 4) {
+      var v = (Math.random() * 255) | 0;
+      img.data[i] = v;
+      img.data[i+1] = v;
+      img.data[i+2] = v;
+      img.data[i+3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    var el = document.getElementById('grain');
+    el.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  /* ── custom square cursor ── */
+  var cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', function (e) {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, input').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { cur.classList.add('big'); });
+    el.addEventListener('mouseleave', function () { cur.classList.remove('big'); });
+  });
+
+  /* ── email form ── */
+  document.getElementById('emailForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = document.getElementById('emailInput');
+    var btn = document.getElementById('emailBtn');
+    var val = inp.value.trim();
+
+    // basic validation
+    if (!val || !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val))) {
+      inp.classList.add('err');
+      inp.focus();
+      return;
+    }
+    inp.classList.remove('err');
+
+    // success state
+    btn.textContent = "YOU'RE IN \u2713";
+    btn.classList.add('done');
+    btn.disabled = true;
+    inp.disabled = true;
+    inp.style.opacity = '0.5';
+  });
+
+  document.getElementById('emailInput').addEventListener('input', function () {
+    this.classList.remove('err');
+  });
+</script>
+
+</body>
+</html>

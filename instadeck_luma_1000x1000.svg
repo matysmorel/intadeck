@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1000" height="1000" fill="#FDFCFB"/>
+  <!-- Grain texture overlay ~9% opacity -->
+  <rect width="1000" height="1000" opacity="0.09" filter="url(#grain)"/>
+  <!-- Black border frame: 8px stroke, inset 12px -->
+  <rect x="12" y="12" width="976" height="976" fill="none" stroke="#131212" stroke-width="8"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  TOP SECTION — INSTADECK (approx 40% of height)  -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Flat drop shadow (offset 8px right + down) -->
+  <rect x="28" y="58" width="944" height="148" fill="#131212"/>
+  <!-- Main INSTADECK block -->
+  <rect x="20" y="50" width="944" height="148" fill="#131212"/>
+  <!-- Headline -->
+  <text x="492" y="161"
+        font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+        font-size="138" font-weight="900"
+        fill="#FDFCFB" text-anchor="middle" letter-spacing="4">INSTADECK</text>
+
+  <!-- Double ruled divider -->
+  <line x1="20" y1="211" x2="964" y2="211" stroke="#131212" stroke-width="5"/>
+  <line x1="20" y1="220" x2="964" y2="220" stroke="#131212" stroke-width="1.5"/>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  MIDDLE SECTION — LAUNCH PARTY (approx 35%)      -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- LAUNCH PARTY block — slightly rotated for neo-brutalism tension -->
+  <g transform="rotate(-1.2 329 390)">
+    <!-- Flat shadow -->
+    <rect x="28" y="264" width="618" height="264" fill="#131212"/>
+    <!-- Main orange block -->
+    <rect x="20" y="256" width="618" height="264" fill="#FF5B15" stroke="#131212" stroke-width="4"/>
+    <!-- LAUNCH -->
+    <text x="329" y="360"
+          font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+          font-size="110" font-weight="900"
+          fill="#FDFCFB" text-anchor="middle" letter-spacing="-1">LAUNCH</text>
+    <!-- PARTY -->
+    <text x="329" y="487"
+          font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+          font-size="110" font-weight="900"
+          fill="#FDFCFB" text-anchor="middle" letter-spacing="-1">PARTY</text>
+  </g>
+
+  <!-- Event details -->
+  <text x="25" y="554"
+        font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+        font-size="26" font-weight="900" fill="#131212">WEDNESDAY MAY 6TH &#xB7; 18:00</text>
+  <text x="25" y="587"
+        font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+        font-size="26" font-weight="900" fill="#131212">VNITROBLOCK, PRAGUE</text>
+
+  <!-- Tagline (small italic) -->
+  <text x="28" y="619"
+        font-family="Arial, sans-serif"
+        font-size="19" fill="#131212" font-style="italic">Create stunning presentations in seconds.</text>
+
+  <!-- ── Decorative asterisk in #F5F378 ── -->
+  <!-- Circle border around star -->
+  <circle cx="852" cy="390" r="124" fill="none" stroke="#131212" stroke-width="3.5"/>
+  <!-- 8-point star arms (rotated -15° for dynamic feel) -->
+  <g transform="translate(852 390) rotate(-15)">
+    <line x1="0" y1="-108" x2="0" y2="108"
+          stroke="#F5F378" stroke-width="24" stroke-linecap="square"/>
+    <line x1="-108" y1="0" x2="108" y2="0"
+          stroke="#F5F378" stroke-width="24" stroke-linecap="square"/>
+    <line x1="-74" y1="-74" x2="74" y2="74"
+          stroke="#F5F378" stroke-width="24" stroke-linecap="square"/>
+    <line x1="74" y1="-74" x2="-74" y2="74"
+          stroke="#F5F378" stroke-width="24" stroke-linecap="square"/>
+  </g>
+  <!-- Center dot -->
+  <circle cx="852" cy="390" r="11" fill="#F5F378" stroke="#131212" stroke-width="2"/>
+
+  <!-- Lavender secondary accent block -->
+  <rect x="648" y="630" width="232" height="50" fill="#DCC1FF" stroke="#131212" stroke-width="3"/>
+  <text x="764" y="661"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="15" font-weight="900" fill="#131212"
+        text-anchor="middle" letter-spacing="1.5">WED &#xB7; MAY 6 &#xB7; 18:00</text>
+
+  <!-- Bold arrow &#x2192; pointing toward CTA/sticker -->
+  <text x="30" y="688"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="80" font-weight="900" fill="#131212">&#x2192;</text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  BOTTOM SECTION — black event bar (25% height)   -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Thick section divider -->
+  <line x1="20" y1="720" x2="964" y2="720" stroke="#131212" stroke-width="6"/>
+  <!-- Black bar -->
+  <rect x="20" y="726" width="960" height="236" fill="#131212"/>
+
+  <!-- Primary CTA text -->
+  <text x="500" y="824"
+        font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+        font-size="34" font-weight="900"
+        fill="#FDFCFB" text-anchor="middle" letter-spacing="3">MAY 6 &#xB7; VNITROBLOCK &#xB7; PRAGUE</text>
+  <!-- Secondary event info -->
+  <text x="500" y="869"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="21" font-weight="700"
+        fill="#FDFCFB" text-anchor="middle" letter-spacing="1">INSTADECK LAUNCH PARTY &#xB7; WEDNESDAY &#xB7; 18:00</text>
+
+  <!-- instadeck.app -->
+  <text x="500" y="938"
+        font-family="'Courier New', Courier, monospace"
+        font-size="19" fill="#FDFCFB" text-anchor="middle" letter-spacing="3">instadeck.app</text>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!--  FREE STICKER — overlapping section boundaries   -->
+  <!-- ══════════════════════════════════════════════════ -->
+
+  <!-- Drop shadow circle -->
+  <circle cx="918" cy="259" r="66" fill="#131212"/>
+  <!-- Sticker rotated +6° for handmade character -->
+  <g transform="rotate(6 911 252)">
+    <circle cx="911" cy="252" r="66" fill="#4EF4A5" stroke="#131212" stroke-width="4.5"/>
+    <text x="911" y="267"
+          font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+          font-size="36" font-weight="900"
+          fill="#131212" text-anchor="middle">FREE</text>
+  </g>
+
+</svg>
